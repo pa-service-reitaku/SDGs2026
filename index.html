@@ -772,7 +772,7 @@
            ポスターショーケースセクション
            ========================================================================== */
         .poster-wrapper {
-            max-width: 620px;
+            max-width: 900px;
             margin: 0 auto;
         }
 
@@ -791,6 +791,22 @@
             }
         }
 
+        .pdf-viewer {
+            display: block;
+            width: 100%;
+            height: min(78vh, 900px);
+            min-height: 560px;
+            border: 0;
+            border-radius: 0.9rem;
+            background: #F1F5F9;
+        }
+
+        @media (max-width: 639px) {
+            .pdf-viewer {
+                height: 70vh;
+                min-height: 420px;
+            }
+        }
         .poster-img {
             width: 100%;
             height: auto;
@@ -1290,40 +1306,23 @@
 
                 <div class="poster-wrapper">
                     <div class="poster-frame">
-                        <!-- リポジトリ直下の ./poster.png を表示（未配置時はSVGフォールバックを表示） -->
-                        <img
-                            src="./poster.png"
-                            alt="麗澤SDGsフォーラム2026 公式ポスター"
-                            class="poster-img"
-                            onerror="this.style.display='none'; document.getElementById('poster-fallback').style.display='block';"
+                        <iframe
+                            class="pdf-viewer"
+                            src="./SDGsフォーラムチラシ.pdf"
+                            title="麗澤SDGsフォーラム2026 公式チラシ（PDF）"
+                            loading="lazy"
                         >
-                        <div id="poster-fallback" class="poster-fallback">
-                            <svg style="width: 48px; height: 48px; color: #0E94B8; margin: 0 auto 0.75rem;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                            </svg>
-                            <p style="font-weight: 900; font-size: 1.1rem; color: #0F172A; margin-bottom: 0.35rem;">麗澤SDGsフォーラム2026 公式チラシ</p>
-                            <p style="font-size: 0.85rem; color: #475569;">下のボタンからPDF版チラシをご覧いただけます。</p>
-                        </div>
+                            <p>お使いのブラウザーではPDFを表示できません。<a href="./SDGsフォーラムチラシ.pdf">PDF版チラシを開く</a>をご利用ください。</p>
+                        </iframe>
                     </div>
-
                     <div class="poster-actions">
                         <a href="./SDGsフォーラムチラシ.pdf" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-primary">
-                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-                            </svg>
-                            <span>PDF版チラシを開く</span>
-                        </a>
-                        <a href="./poster.png" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary">
-                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
-                            </svg>
-                            <span>画像を拡大表示</span>
+                            <span>PDFを別タブで開く / ダウンロード</span>
                         </a>
                     </div>
                 </div>
             </div>
         </section>
-
         <!-- ====================================================================
              5. 関連リンクセクション（3カラムグリッド）
              ==================================================================== -->
@@ -1413,3 +1412,4 @@
 
 </body>
 </html>
+
