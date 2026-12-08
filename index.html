@@ -3,82 +3,1412 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello, World! | SDGsフォーラム2026 公式サイト準備中</title>
-    <!-- Tailwind CSSの読み込み -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts (Inter & Noto Sans JP) の読み込み -->
+    <title>麗澤SDGsフォーラム2026 | Beyond Borders! 〜つながる仲間が未来をひらく〜</title>
+    <!-- Google Fonts: Noto Sans JP & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ==========================================================================
+           カラー変数・基本設定（完全自己完結型CSS）
+           ========================================================================== */
+        :root {
+            --color-turquoise: #26BDE2;
+            --color-turquoise-dark: #0E94B8;
+            --color-turquoise-soft: #EBF9FD;
+            --color-coral: #DD1367;
+            --color-coral-soft: #FDF0F6;
+            --color-yellow: #FCC30B;
+            --color-yellow-soft: #FFFBEB;
+            --color-white: #FFFFFF;
+            --color-bg-soft: #F4FBFD;
+            --color-youtube: #FF0000;
+            --color-youtube-hover: #CC0000;
+            --color-text-main: #0F172A;
+            --color-text-sub: #475569;
+            --color-text-muted: #64748B;
+            --color-border: #E2E8F0;
+
+            /* 17色SDGs公式カラーグラデーション */
+            --sdgs-gradient: linear-gradient(
+                90deg,
+                #E5243B 0%, #E5243B 5.88%,
+                #DDA63A 5.88%, #DDA63A 11.76%,
+                #4C9F38 11.76%, #4C9F38 17.64%,
+                #C5192D 17.64%, #C5192D 23.52%,
+                #FF3A21 23.52%, #FF3A21 29.40%,
+                #26BDE2 29.40%, #26BDE2 35.28%,
+                #FCC30B 35.28%, #FCC30B 41.16%,
+                #A21942 41.16%, #A21942 47.04%,
+                #FD6925 47.04%, #FD6925 52.92%,
+                #DD1367 52.92%, #DD1367 58.80%,
+                #FD9D24 58.80%, #FD9D24 64.68%,
+                #BF8B2E 64.68%, #BF8B2E 70.56%,
+                #3F7E44 70.56%, #3F7E44 76.44%,
+                #0A97D9 76.44%, #0A97D9 82.32%,
+                #56C02B 82.32%, #56C02B 88.20%,
+                #00689D 88.20%, #00689D 94.08%,
+                #19486A 94.08%, #19486A 100%
+            );
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
         body {
-            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-white);
+            color: var(--color-text-main);
+            line-height: 1.7;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            text-wrap: pretty;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, p, a, span, li {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .font-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* ==========================================================================
+           17色SDGsアクセントバー（最上部・フッター上端）
+           ========================================================================== */
+        .sdgs-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--sdgs-gradient);
+            display: block;
+        }
+
+        /* ==========================================================================
+           スティッキー・グラスモーフィズムヘッダー
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: var(--color-text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .brand-dots {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 0.45rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-sub);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background-color: var(--color-turquoise-soft);
+            color: var(--color-turquoise-dark);
+        }
+
+        .nav-link-live {
+            background-color: #FEF2F2;
+            color: var(--color-youtube);
+        }
+
+        .nav-link-live:hover {
+            background-color: var(--color-youtube);
+            color: var(--color-white);
+        }
+
+        /* ==========================================================================
+           ヒーローセクション
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            padding: 3.5rem 0 4.5rem;
+            background-color: var(--color-white);
+        }
+
+        @media (min-width: 1024px) {
+            .hero-section {
+                padding: 5rem 0 6rem;
+            }
+        }
+
+        /* 背景のアンビエント・グラデーションオーブ */
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-orb-turquoise {
+            width: 420px;
+            height: 420px;
+            background: rgba(38, 189, 226, 0.16);
+            top: -110px;
+            left: -90px;
+        }
+
+        .hero-orb-coral {
+            width: 380px;
+            height: 380px;
+            background: rgba(221, 19, 103, 0.11);
+            bottom: -120px;
+            right: -60px;
+        }
+
+        .hero-orb-yellow {
+            width: 260px;
+            height: 260px;
+            background: rgba(252, 195, 11, 0.14);
+            top: 30%;
+            left: 45%;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 7fr 5fr;
+                gap: 3.5rem;
+            }
+        }
+
+        .meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .meta-pill-date {
+            background-color: var(--color-turquoise-soft);
+            color: var(--color-turquoise-dark);
+            border: 1px solid rgba(38, 189, 226, 0.35);
+        }
+
+        .meta-pill-venue {
+            background-color: var(--color-yellow-soft);
+            color: #92400E;
+            border: 1px solid rgba(252, 195, 11, 0.5);
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--color-turquoise-dark);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        @media (min-width: 640px) {
+            .hero-kicker {
+                font-size: 1.25rem;
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.35rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, var(--color-turquoise-dark) 0%, var(--color-coral) 65%, #E11D48 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+            font-weight: 900;
+            color: var(--color-text-main);
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-subtitle::after {
+            content: "";
+            display: block;
+            width: 84px;
+            height: 5px;
+            border-radius: 9999px;
+            margin-top: 0.75rem;
+            background: linear-gradient(90deg, var(--color-turquoise), var(--color-yellow), var(--color-coral));
+        }
+
+        .hero-lead {
+            font-size: 0.98rem;
+            color: var(--color-text-sub);
+            max-width: 580px;
+        }
+
+        /* YouTubeライブ配信カード */
+        .live-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 1.75rem;
+            padding: 1.75rem;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.12);
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .live-card {
+                padding: 2.25rem;
+            }
+        }
+
+        .live-card-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--color-turquoise), var(--color-yellow), var(--color-coral));
+        }
+
+        .live-card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            background-color: #FEF2F2;
+            color: var(--color-youtube);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-youtube);
+            display: inline-block;
+            animation: pulseDot 1.6s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        .badge-free {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            background-color: var(--color-turquoise-soft);
+            color: var(--color-turquoise-dark);
+            font-size: 0.75rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .live-card-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--color-text-main);
+            line-height: 1.35;
+            margin-bottom: 0.75rem;
+        }
+
+        .live-card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-sub);
+            line-height: 1.75;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-youtube {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            background-color: var(--color-youtube);
+            color: var(--color-white);
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: 0 10px 25px -5px rgba(255, 0, 0, 0.32);
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-youtube:hover {
+            background-color: var(--color-youtube-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -5px rgba(204, 0, 0, 0.38);
+        }
+
+        .live-card-note {
+            margin-top: 0.85rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           共通セクションスタイル
+           ========================================================================== */
+        .section {
+            padding: 4.5rem 0;
+            scroll-margin-top: 4.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 5.5rem 0;
+            }
+        }
+
+        .section-soft {
+            background-color: var(--color-bg-soft);
+            border-top: 1px solid #E0F2FE;
+            border-bottom: 1px solid #E0F2FE;
+        }
+
+        .section-header-left {
+            max-width: 680px;
+            margin-bottom: 3rem;
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-turquoise-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+            font-weight: 900;
+            color: var(--color-text-main);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+            line-height: 1.75;
+        }
+
+        /* ==========================================================================
+           プログラム（縦型タイムライン）
+           ========================================================================== */
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .timeline::before {
+                content: "";
+                position: absolute;
+                top: 1.25rem;
+                bottom: 1.25rem;
+                left: 196px;
+                width: 3px;
+                background: linear-gradient(180deg, var(--color-turquoise), var(--color-yellow), var(--color-coral));
+                border-radius: 9999px;
+            }
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-item {
+                grid-template-columns: 180px 1fr;
+                gap: 2.5rem;
+                align-items: start;
+            }
+        }
+
+        .timeline-time-col {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-time-col {
+                flex-direction: column;
+                align-items: flex-end;
+                text-align: right;
+                padding-top: 0.75rem;
+                padding-right: 0.5rem;
+            }
+        }
+
+        .time-text {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--color-text-main);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .venue-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-sub);
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .timeline-dot {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-dot {
+                display: block;
+                position: absolute;
+                left: 189px;
+                top: 1.15rem;
+                width: 17px;
+                height: 17px;
+                border-radius: 50%;
+                background-color: var(--color-white);
+                border: 4px solid var(--color-turquoise);
+                box-shadow: 0 0 0 4px var(--color-bg-soft);
+                z-index: 2;
+            }
+
+            .timeline-dot-yellow {
+                border-color: var(--color-yellow);
+            }
+
+            .timeline-dot-coral {
+                border-color: var(--color-coral);
+            }
+        }
+
+        .session-card {
+            background-color: var(--color-white);
+            border-radius: 1.5rem;
+            padding: 1.65rem;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+        }
+
+        @media (min-width: 640px) {
+            .session-card {
+                padding: 2.15rem;
+            }
+        }
+
+        .session-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .part-badge {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .part-badge-1 {
+            background-color: var(--color-turquoise);
+            color: var(--color-white);
+        }
+
+        .part-badge-2 {
+            background-color: var(--color-yellow);
+            color: var(--color-text-main);
+        }
+
+        .part-badge-3 {
+            background-color: var(--color-coral);
+            color: var(--color-white);
+        }
+
+        /* 指定されたグレー配色（基調シンポジウム・サブタイトル） */
+        .badge-symposium-gray {
+            display: inline-block;
+            padding: 0.3rem 0.85rem;
+            border-radius: 9999px;
+            background-color: #F1F5F9;
+            color: #475569;
+            border: 1px solid #CBD5E1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .session-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--color-text-main);
+            line-height: 1.35;
+            margin-bottom: 0.35rem;
+        }
+
+        @media (min-width: 640px) {
+            .session-title {
+                font-size: 1.55rem;
+            }
+        }
+
+        .session-subtitle-gray {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 1.25rem;
+        }
+
+        .speaker-box {
+            background: linear-gradient(135deg, var(--color-turquoise-soft) 0%, #F8FAFC 100%);
+            border-left: 4px solid var(--color-turquoise);
+            border-radius: 0.85rem;
+            padding: 1.1rem 1.25rem;
+        }
+
+        .speaker-role {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-sub);
+            margin-bottom: 0.2rem;
+        }
+
+        .speaker-name {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-text-main);
+        }
+
+        .group-list-label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--color-text-sub);
+            margin-top: 1.15rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .team-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.42rem 0.85rem;
+            border-radius: 9999px;
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: var(--color-text-main);
+            font-size: 0.83rem;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .team-pill:hover {
+            border-color: var(--color-turquoise);
+            background-color: var(--color-turquoise-soft);
+        }
+
+        .team-pill-coral:hover {
+            border-color: var(--color-coral);
+            background-color: var(--color-coral-soft);
+        }
+
+        .session-note {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ==========================================================================
+           ポスターショーケースセクション
+           ========================================================================== */
+        .poster-wrapper {
+            max-width: 620px;
+            margin: 0 auto;
+        }
+
+        .poster-frame {
+            background-color: var(--color-white);
+            padding: 1rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 25px 55px -15px rgba(15, 23, 42, 0.14);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .poster-frame {
+                padding: 1.5rem;
+            }
+        }
+
+        .poster-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 0.9rem;
+        }
+
+        .poster-fallback {
+            display: none;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            border-radius: 0.9rem;
+            background: linear-gradient(135deg, var(--color-turquoise-soft) 0%, var(--color-yellow-soft) 50%, var(--color-coral-soft) 100%);
+            border: 2px dashed rgba(14, 148, 184, 0.35);
+        }
+
+        .poster-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.45rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action-primary {
+            background-color: var(--color-turquoise-dark);
+            color: var(--color-white);
+            box-shadow: 0 8px 20px -5px rgba(14, 148, 184, 0.35);
+        }
+
+        .btn-action-primary:hover {
+            background-color: var(--color-turquoise);
+            transform: translateY(-2px);
+        }
+
+        .btn-action-secondary {
+            background-color: var(--color-white);
+            color: var(--color-text-main);
+            border: 1.5px solid var(--color-border);
+        }
+
+        .btn-action-secondary:hover {
+            border-color: var(--color-coral);
+            color: var(--color-coral);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           関連リンク（3カラムグリッド）
+           ========================================================================== */
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .links-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .link-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--color-white);
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 6px;
+        }
+
+        .link-card-yt::before {
+            background-color: var(--color-youtube);
+        }
+
+        .link-card-reitaku::before {
+            background-color: var(--color-turquoise);
+        }
+
+        .link-card-pa::before {
+            background: linear-gradient(180deg, var(--color-yellow), var(--color-coral));
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        .link-card-yt:hover {
+            border-color: var(--color-youtube);
+        }
+
+        .link-card-reitaku:hover {
+            border-color: var(--color-turquoise);
+        }
+
+        .link-card-pa:hover {
+            border-color: var(--color-coral);
+        }
+
+        .link-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .link-tag {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .link-tag-yt {
+            background-color: #FEF2F2;
+            color: var(--color-youtube);
+        }
+
+        .link-tag-reitaku {
+            background-color: var(--color-turquoise-soft);
+            color: var(--color-turquoise-dark);
+        }
+
+        .link-tag-pa {
+            background-color: var(--color-yellow-soft);
+            color: #92400E;
+            border: 1px solid rgba(252, 195, 11, 0.55);
+        }
+
+        .link-arrow-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #F8FAFC;
+            color: var(--color-text-sub);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .link-card-yt:hover .link-arrow-circle {
+            background-color: var(--color-youtube);
+            color: var(--color-white);
+        }
+
+        .link-card-reitaku:hover .link-arrow-circle {
+            background-color: var(--color-turquoise);
+            color: var(--color-white);
+        }
+
+        .link-card-pa:hover .link-arrow-circle {
+            background-color: var(--color-coral);
+            color: var(--color-white);
+        }
+
+        .link-card-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--color-text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.35;
+        }
+
+        .link-card-desc {
+            font-size: 0.87rem;
+            color: var(--color-text-sub);
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+
+        .link-card-footer {
+            padding-top: 0.85rem;
+            border-top: 1px solid #F1F5F9;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--color-turquoise-dark);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .link-card-yt .link-card-footer {
+            color: var(--color-youtube);
+        }
+
+        .link-card-pa .link-card-footer {
+            color: var(--color-coral);
+        }
+
+        /* ==========================================================================
+           フッター
+           ========================================================================== */
+        .site-footer {
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+
+        .footer-inner {
+            padding: 3rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-organizer {
+            font-size: 0.9rem;
+            color: #CBD5E1;
+            margin-bottom: 1.75rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            padding-top: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: #94A3B8;
+        }
+
+        .footer-credit {
+            font-size: 0.7rem;
+            color: #64748B;
+        }
+
+        /* SVGアイコン共通サイズ */
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .icon-md {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-sky-200 selection:text-sky-900">
+<body>
 
-    <!-- トップのSDGs 17色アクセントバー -->
-    <header class="w-full">
-        <div class="grid grid-cols-17 h-2 w-full" style="grid-template-columns: repeat(17, minmax(0, 1fr));">
-            <div class="bg-[#E5243B]" title="1. 貧困をなくそう"></div>
-            <div class="bg-[#DDA63A]" title="2. 飢餓をゼロに"></div>
-            <div class="bg-[#4C9F38]" title="3. すべての人に健康と福祉を"></div>
-            <div class="bg-[#C5192D]" title="4. 質の高い教育をみんなに"></div>
-            <div class="bg-[#FF3A21]" title="5. ジェンダー平等を実現しよう"></div>
-            <div class="bg-[#26BDE2]" title="6. 安全な水とトイレを世界中に"></div>
-            <div class="bg-[#FCC30B]" title="7. エネルギーをみんなに そしてクリーンに"></div>
-            <div class="bg-[#A21942]" title="8. 働きがいも経済成長も"></div>
-            <div class="bg-[#FD6925]" title="9. 産業と技術革新の基盤をつくろう"></div>
-            <div class="bg-[#DD1367]" title="10. 人や国の不平等をなくそう"></div>
-            <div class="bg-[#FD9D24]" title="11. 住み続けられるまちづくりを"></div>
-            <div class="bg-[#BF8B2E]" title="12. つくる責任 つかう責任"></div>
-            <div class="bg-[#3F7E44]" title="13. 気候変動に具体的な対策を"></div>
-            <div class="bg-[#0A97D9]" title="14. 海の豊かさを守ろう"></div>
-            <div class="bg-[#56C02B]" title="15. 陸の豊かさも守ろう"></div>
-            <div class="bg-[#00689D]" title="16. 平和と公正をすべての人に"></div>
-            <div class="bg-[#19486A]" title="17. パートナーシップで目標を達成しよう"></div>
+    <!-- ========================================================================
+         1. スティッキーヘッダー（最上部に17色SDGsアクセントバー）
+         ======================================================================== -->
+    <header class="site-header">
+        <span class="sdgs-bar" aria-hidden="true"></span>
+        <div class="container header-inner">
+            <a href="#" class="brand-link">
+                <span class="brand-dots" aria-hidden="true">
+                    <span class="brand-dot" style="background-color: #26BDE2;"></span>
+                    <span class="brand-dot" style="background-color: #FCC30B;"></span>
+                    <span class="brand-dot" style="background-color: #DD1367;"></span>
+                </span>
+                <span>麗澤SDGsフォーラム2026</span>
+            </a>
+            <nav aria-label="メインナビゲーション">
+                <ul class="nav-list">
+                    <li><a href="#live" class="nav-link nav-link-live">YouTube配信</a></li>
+                    <li><a href="#program" class="nav-link">プログラム</a></li>
+                    <li><a href="#poster" class="nav-link">ポスター</a></li>
+                    <li><a href="#links" class="nav-link">関連リンク</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <!-- メインコンテンツ -->
-    <main class="flex-grow flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-        <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 sm:p-12 text-center relative overflow-hidden">
-            
-            <!-- 背景の装飾リング（SDGsカラーホイール風） -->
-            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full border-[16px] border-sky-500/10 pointer-events-none"></div>
-            <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full border-[16px] border-emerald-500/10 pointer-events-none"></div>
+    <main>
+        <!-- ====================================================================
+             2. ヒーローセクション＆YouTubeライブ配信導線
+             ==================================================================== -->
+        <section id="live" class="hero-section">
+            <div class="hero-orb hero-orb-turquoise" aria-hidden="true"></div>
+            <div class="hero-orb hero-orb-coral" aria-hidden="true"></div>
+            <div class="hero-orb hero-orb-yellow" aria-hidden="true"></div>
 
-            <!-- ステータスバッジ -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-sky-700 text-xs sm:text-sm font-semibold mb-6">
-                <span class="relative flex h-2.5 w-2.5">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
-                </span>
-                COMING SOON / 公開準備中
+            <div class="container hero-grid">
+                <!-- 左カラム：イベントタイトル・日時会場 -->
+                <div>
+                    <div class="meta-pills">
+                        <span class="meta-pill meta-pill-date font-en">
+                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                            2026.12.22 TUE 13:10 - 18:30
+                        </span>
+                        <span class="meta-pill meta-pill-venue">
+                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                            </svg>
+                            麗澤大学 さつき校舎
+                        </span>
+                    </div>
+
+                    <p class="hero-kicker">麗澤SDGsフォーラム 2026</p>
+                    <h1 class="hero-title font-en">Beyond Borders!</h1>
+                    <p class="hero-subtitle">〜つながる仲間が未来をひらく〜</p>
+                    <p class="hero-lead">
+                        学部・学年・地域の垣根を越えて集う学生と社会人が、持続可能な未来に向けた実践とアイデアを共有する1日。会場での参加はもちろん、YouTubeライブ配信からもリアルタイムでご参加いただけます。
+                    </p>
+                </div>
+
+                <!-- 右カラム：YouTubeライブ配信カード -->
+                <div>
+                    <div class="live-card">
+                        <div class="live-card-top-bar" aria-hidden="true"></div>
+                        <div class="live-card-badges">
+                            <span class="badge-live font-en">
+                                <span class="live-dot" aria-hidden="true"></span>
+                                LIVE STREAMING
+                            </span>
+                            <span class="badge-free">視聴無料・申込不要</span>
+                        </div>
+
+                        <h2 class="live-card-title">当日の様子をリアルタイム配信！</h2>
+                        <p class="live-card-desc">
+                            12月22日（火）13:10より、基調シンポジウムおよび学生プレゼンテーションの様子をYouTubeにてライブ配信いたします。スマートフォンやPCからどなたでもご視聴いただけます。
+                        </p>
+
+                        <a href="https://youtube.com/live/GJNgPUBNz5Q?feature=share" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+                            <svg class="icon-md" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            <span>YouTubeで配信を視聴する</span>
+                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                            </svg>
+                        </a>
+
+                        <p class="live-card-note">※クリックするとYouTubeの公式配信ページへ移動します</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <!-- メインタイトル：Hello, World! -->
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-3">
-                Hello, <span class="bg-gradient-to-r from-[#0A97D9] via-[#4C9F38] to-[#FCC30B] bg-clip-text text-transparent">World!</span>
-            </h1>
+        <!-- ====================================================================
+             3. 当日プログラムセクション（左寄せヘッダー＋縦型タイムライン）
+             ==================================================================== -->
+        <section id="program" class="section section-soft">
+            <div class="container">
+                <div class="section-header-left">
+                    <span class="section-eyebrow font-en">TIMETABLE &amp; SESSIONS</span>
+                    <h2 class="section-title">当日プログラム</h2>
+                    <p class="section-desc">
+                        時間軸に沿って進行する3部構成のセッション。基調シンポジウムから学生のプレゼンテーション、展示フェアまで多彩な企画を展開します。
+                    </p>
+                </div>
 
-            <!-- サブタイトル：SDGsフォーラム2026 公式サイト準備中 -->
-            <p class="text-lg sm:text-xl font-bold text-slate-700 mb-6">
-                SDGsフォーラム2026 公式サイト準備中
-            </p>
+                <div class="timeline">
+                    <!-- 第1部 シンポジウム -->
+                    <article class="timeline-item">
+                        <div class="timeline-time-col">
+                            <span class="time-text font-en">13:10 - 13:55</span>
+                            <span class="venue-badge">さつき3101</span>
+                        </div>
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="session-card">
+                            <div class="session-badges">
+                                <span class="part-badge part-badge-1">第1部</span>
+                                <span class="badge-symposium-gray">基調シンポジウム</span>
+                            </div>
+                            <h3 class="session-title">人を育てる</h3>
+                            <p class="session-subtitle-gray">〜柏レイソルが取り組む循環型社会〜</p>
+                            <div class="speaker-box">
+                                <p class="speaker-role">株式会社日立柏レイソル 代表取締役社長</p>
+                                <p class="speaker-name">山崎 和伸 氏</p>
+                            </div>
+                        </div>
+                    </article>
 
-            <!-- 説明文 -->
-            <p class="text-sm sm:text-base text-slate-500 leading-relaxed max-w-lg mx-auto">
-                持続可能な未来に向けた新たな対話とアクションの場「SDGsフォーラム2026」の公式ウェブサイトは現在構築中です。公開まで今しばらくお待ちください。
-            </p>
+                    <!-- 第2部 学生プレゼンテーション＆クロスセッション -->
+                    <article class="timeline-item">
+                        <div class="timeline-time-col">
+                            <span class="time-text font-en">14:30 - 17:30</span>
+                            <span class="venue-badge">さつき iArena</span>
+                        </div>
+                        <span class="timeline-dot timeline-dot-yellow" aria-hidden="true"></span>
+                        <div class="session-card">
+                            <div class="session-badges">
+                                <span class="part-badge part-badge-2">第2部</span>
+                            </div>
+                            <h3 class="session-title">学生プレゼンテーション＆クロスセッション</h3>
+                            <p class="group-list-label">参加チーム（全15チーム）</p>
+                            <div class="pill-grid">
+                                <span class="team-pill">柏市選管連携チーム（麗澤地域連携ゼミナール）</span>
+                                <span class="team-pill">津村ゼミ</span>
+                                <span class="team-pill">癒しを届けるキャラクターロボット開発</span>
+                                <span class="team-pill">ヨーロッパ横断研修グループ</span>
+                                <span class="team-pill">柏市公共施設活用プロジェクト</span>
+                                <span class="team-pill">2026地域連携石垣島研修</span>
+                                <span class="team-pill">陳研究室ゲームラボ</span>
+                                <span class="team-pill">工学部3年次大澤ゼミ</span>
+                                <span class="team-pill">工学部2年次大澤ゼミ</span>
+                                <span class="team-pill">浄瑠璃人形デジタルアーカイブ</span>
+                                <span class="team-pill">戦争ダメ！ゼッ隊</span>
+                                <span class="team-pill">日タイ教育国際交流会</span>
+                                <span class="team-pill">旧広瀬小学校活用プロジェクト</span>
+                                <span class="team-pill">地域未来プロジェクト</span>
+                                <span class="team-pill">Be a Bridge !</span>
+                            </div>
+                            <p class="session-note">※参加チームは追加・変更となる場合があります。</p>
+                        </div>
+                    </article>
 
-        </div>
+                    <!-- 第3部 学生団体による自主活動紹介フェア -->
+                    <article class="timeline-item">
+                        <div class="timeline-time-col">
+                            <span class="time-text font-en">17:30 - 18:30</span>
+                            <span class="venue-badge">さつき ラーニングホール</span>
+                        </div>
+                        <span class="timeline-dot timeline-dot-coral" aria-hidden="true"></span>
+                        <div class="session-card">
+                            <div class="session-badges">
+                                <span class="part-badge part-badge-3">第3部</span>
+                            </div>
+                            <h3 class="session-title">学生団体による自主活動紹介フェア</h3>
+                            <p class="group-list-label">出展団体（全18団体）</p>
+                            <div class="pill-grid">
+                                <span class="team-pill team-pill-coral">癒しを届けるキャラクターロボット開発</span>
+                                <span class="team-pill team-pill-coral">多文化共生プロジェクト（古河市）</span>
+                                <span class="team-pill team-pill-coral">アフリカを学ぶ・アフリカから学ぶ</span>
+                                <span class="team-pill team-pill-coral">籠ゼミナール柏レザー連携プロジェクト</span>
+                                <span class="team-pill team-pill-coral">麗澤・地域連携応用ゼミナール-A枝幸</span>
+                                <span class="team-pill team-pill-coral">2026年経営学部土田ゼミナール3年</span>
+                                <span class="team-pill team-pill-coral">旧広瀬小学校活用プロジェクト</span>
+                                <span class="team-pill team-pill-coral">フィールド研究B班</span>
+                                <span class="team-pill team-pill-coral">食と環境プロジェクト</span>
+                                <span class="team-pill team-pill-coral">日タイ教育国際交流会</span>
+                                <span class="team-pill team-pill-coral">地域未来プロジェクト</span>
+                                <span class="team-pill team-pill-coral">陳研究室ゲームラボ</span>
+                                <span class="team-pill team-pill-coral">麗澤模擬国連団体</span>
+                                <span class="team-pill team-pill-coral">プアン</span>
+                                <span class="team-pill team-pill-coral">Be a Bridge!</span>
+                                <span class="team-pill team-pill-coral">黒須ゼミ</span>
+                                <span class="team-pill team-pill-coral">Japanesia</span>
+                                <span class="team-pill team-pill-coral">鈴木ゼミ</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             4. 公式ポスター / チラシセクション
+             ==================================================================== -->
+        <section id="poster" class="section">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow font-en">OFFICIAL POSTER &amp; FLYER</span>
+                    <h2 class="section-title">公式ポスター / チラシ</h2>
+                    <p class="section-desc">
+                        開催概要をまとめた公式ポスターです。拡大表示やPDF版チラシのダウンロード・印刷もご利用いただけます。
+                    </p>
+                </div>
+
+                <div class="poster-wrapper">
+                    <div class="poster-frame">
+                        <!-- リポジトリ直下の ./poster.png を表示（未配置時はSVGフォールバックを表示） -->
+                        <img
+                            src="./poster.png"
+                            alt="麗澤SDGsフォーラム2026 公式ポスター"
+                            class="poster-img"
+                            onerror="this.style.display='none'; document.getElementById('poster-fallback').style.display='block';"
+                        >
+                        <div id="poster-fallback" class="poster-fallback">
+                            <svg style="width: 48px; height: 48px; color: #0E94B8; margin: 0 auto 0.75rem;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                            </svg>
+                            <p style="font-weight: 900; font-size: 1.1rem; color: #0F172A; margin-bottom: 0.35rem;">麗澤SDGsフォーラム2026 公式チラシ</p>
+                            <p style="font-size: 0.85rem; color: #475569;">下のボタンからPDF版チラシをご覧いただけます。</p>
+                        </div>
+                    </div>
+
+                    <div class="poster-actions">
+                        <a href="./SDGsフォーラムチラシ.pdf" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-primary">
+                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                            </svg>
+                            <span>PDF版チラシを開く</span>
+                        </a>
+                        <a href="./poster.png" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-secondary">
+                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                            </svg>
+                            <span>画像を拡大表示</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+             5. 関連リンクセクション（3カラムグリッド）
+             ==================================================================== -->
+        <section id="links" class="section section-soft">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow font-en">INFORMATION &amp; LINKS</span>
+                    <h2 class="section-title">関連リンク</h2>
+                </div>
+
+                <div class="links-grid">
+                    <!-- 1. YouTubeライブ配信 -->
+                    <a href="https://youtube.com/live/GJNgPUBNz5Q?feature=share" target="_blank" rel="noopener noreferrer" class="link-card link-card-yt">
+                        <div>
+                            <div class="link-card-head">
+                                <span class="link-tag link-tag-yt font-en">YOUTUBE LIVE</span>
+                                <span class="link-arrow-circle" aria-hidden="true">
+                                    <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <h3 class="link-card-title">YouTube ライブ配信</h3>
+                            <p class="link-card-desc">
+                                12月22日（火）13:10より開始する公式ライブ配信ページへ移動します。PC・スマホからご視聴いただけます。
+                            </p>
+                        </div>
+                        <div class="link-card-footer font-en">https://youtube.com/live/GJNgPUBNz5Q</div>
+                    </a>
+
+                    <!-- 2. 麗澤大学 SDGs特設サイト -->
+                    <a href="https://www.reitaku-u.ac.jp/about/sdgs/" target="_blank" rel="noopener noreferrer" class="link-card link-card-reitaku">
+                        <div>
+                            <div class="link-card-head">
+                                <span class="link-tag link-tag-reitaku">麗澤大学 公式サイト</span>
+                                <span class="link-arrow-circle" aria-hidden="true">
+                                    <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <h3 class="link-card-title">麗澤大学 SDGs特設サイト</h3>
+                            <p class="link-card-desc">
+                                麗澤大学における持続可能な開発目標（SDGs）への教育・研究・地域連携活動の全容をご覧いただけます。
+                            </p>
+                        </div>
+                        <div class="link-card-footer font-en">https://www.reitaku-u.ac.jp/about/sdgs/</div>
+                    </a>
+
+                    <!-- 3. 麗澤PAサービス 公式サイト -->
+                    <a href="https://pa-service-reitaku.github.io/site2026/" target="_blank" rel="noopener noreferrer" class="link-card link-card-pa">
+                        <div>
+                            <div class="link-card-head">
+                                <span class="link-tag link-tag-pa">配信・音響担当</span>
+                                <span class="link-arrow-circle" aria-hidden="true">
+                                    <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <h3 class="link-card-title">麗澤PAサービス 公式サイト</h3>
+                            <p class="link-card-desc">
+                                本フォーラムのライブ配信および会場音響を担当する学生技術団体の公式サイトです。
+                            </p>
+                        </div>
+                        <div class="link-card-footer font-en">https://pa-service-reitaku.github.io/site2026/</div>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- フッター -->
-    <footer class="w-full py-6 text-center text-xs text-slate-400">
-        <p>&copy; 2026 SDGs Forum 2026 Executive Committee. All Rights Reserved.</p>
+    <!-- ========================================================================
+         6. フッター（上端に17色SDGsアクセントバー）
+         ======================================================================== -->
+    <footer class="site-footer">
+        <span class="sdgs-bar" aria-hidden="true"></span>
+        <div class="container footer-inner">
+            <p class="footer-title">麗澤SDGsフォーラム2026 — Beyond Borders!</p>
+            <p class="footer-organizer">主催：サステナビリティ推進機構 / SDGsフォーラム学生運営局</p>
+            <div class="footer-bottom">
+                <p class="footer-copy font-en">&copy; 2026 Reitaku University SDGs Forum</p>
+                <p class="footer-credit">Site created by 阪本 飛夏（麗澤PAサービス）</p>
+            </div>
+        </div>
     </footer>
 
 </body>
