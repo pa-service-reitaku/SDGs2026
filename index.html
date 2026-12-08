@@ -791,18 +791,11 @@
             }
         }
 
-        .pdf-viewer {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .pdf-page {
+        .flyer-image {
             display: block;
-            max-width: 100%;
+            width: 100%;
             height: auto;
-            background: #F1F5F9;
-            border-radius: 0.35rem;
-            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+            border-radius: 0.9rem;
         }
         .poster-img {
             width: 100%;
@@ -1303,9 +1296,7 @@
 
                 <div class="poster-wrapper">
                     <div class="poster-frame">
-                        <div id="pdf-viewer" class="pdf-viewer" role="region" aria-label="麗澤SDGsフォーラム2026 公式チラシ">
-                            <p id="pdf-status">PDFを読み込んでいます。表示されない場合は<a href="./SDGsフォーラムチラシ.pdf">PDFをダウンロード</a>してください。</p>
-                        </div>
+                        <img class="flyer-image" src="./flyer.jpg" alt="麗澤SDGsフォーラム2026 公式チラシ">
                     </div>
                     <div class="poster-actions">
                         <a href="./SDGsフォーラムチラシ.pdf" target="_blank" rel="noopener noreferrer" class="btn-action btn-action-primary">
@@ -1402,56 +1393,10 @@
         </div>
     </footer>
 
-<script type="module">
-    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs";
 
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
-
-    const viewer = document.getElementById("pdf-viewer");
-    const pdfUrl = "./SDGsフォーラムチラシ.pdf";
-    let pdfDocument;
-    let resizeTimer;
-
-    async function renderPages() {
-        if (!pdfDocument) return;
-        viewer.replaceChildren();
-        const availableWidth = Math.max(280, viewer.clientWidth);
-        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
-            const page = await pdfDocument.getPage(pageNumber);
-            const baseViewport = page.getViewport({ scale: 1 });
-            const scale = availableWidth / baseViewport.width;
-            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-            const viewport = page.getViewport({ scale: scale * pixelRatio });
-            const canvas = document.createElement("canvas");
-            canvas.className = "pdf-page";
-            canvas.setAttribute("role", "img");
-            canvas.setAttribute("aria-label", `PDF ${pageNumber}ページ目`);
-            canvas.width = Math.ceil(viewport.width);
-            canvas.height = Math.ceil(viewport.height);
-            canvas.style.width = `${Math.floor(baseViewport.width * scale)}px`;
-            viewer.append(canvas);
-            await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-        }
-    }
-
-    try {
-        pdfDocument = await pdfjsLib.getDocument(pdfUrl).promise;
-        await renderPages();
-        window.addEventListener("resize", () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => renderPages().catch(showError), 250);
-        });
-    } catch (error) {
-        showError(error);
-    }
-
-    function showError() {
-        viewer.innerHTML = '<p>この端末でPDFをページ内表示できません。<a href="./SDGsフォーラムチラシ.pdf">PDFをダウンロードしてご覧ください。</a></p>';
-    }
-</script>
 </body>
 </html>
+
 
 
 
