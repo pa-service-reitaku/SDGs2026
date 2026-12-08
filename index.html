@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, World! | SDGsフォーラム2026 公式サイト準備中</title>
+    <!-- Tailwind CSSの読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter & Noto Sans JP) の読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- トップのSDGs 17色アクセントバー -->
+    <header class="w-full">
+        <div class="grid grid-cols-17 h-2 w-full" style="grid-template-columns: repeat(17, minmax(0, 1fr));">
+            <div class="bg-[#E5243B]" title="1. 貧困をなくそう"></div>
+            <div class="bg-[#DDA63A]" title="2. 飢餓をゼロに"></div>
+            <div class="bg-[#4C9F38]" title="3. すべての人に健康と福祉を"></div>
+            <div class="bg-[#C5192D]" title="4. 質の高い教育をみんなに"></div>
+            <div class="bg-[#FF3A21]" title="5. ジェンダー平等を実現しよう"></div>
+            <div class="bg-[#26BDE2]" title="6. 安全な水とトイレを世界中に"></div>
+            <div class="bg-[#FCC30B]" title="7. エネルギーをみんなに そしてクリーンに"></div>
+            <div class="bg-[#A21942]" title="8. 働きがいも経済成長も"></div>
+            <div class="bg-[#FD6925]" title="9. 産業と技術革新の基盤をつくろう"></div>
+            <div class="bg-[#DD1367]" title="10. 人や国の不平等をなくそう"></div>
+            <div class="bg-[#FD9D24]" title="11. 住み続けられるまちづくりを"></div>
+            <div class="bg-[#BF8B2E]" title="12. つくる責任 つかう責任"></div>
+            <div class="bg-[#3F7E44]" title="13. 気候変動に具体的な対策を"></div>
+            <div class="bg-[#0A97D9]" title="14. 海の豊かさを守ろう"></div>
+            <div class="bg-[#56C02B]" title="15. 陸の豊かさも守ろう"></div>
+            <div class="bg-[#00689D]" title="16. 平和と公正をすべての人に"></div>
+            <div class="bg-[#19486A]" title="17. パートナーシップで目標を達成しよう"></div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+        <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 sm:p-12 text-center relative overflow-hidden">
+            
+            <!-- 背景の装飾リング（SDGsカラーホイール風） -->
+            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full border-[16px] border-sky-500/10 pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full border-[16px] border-emerald-500/10 pointer-events-none"></div>
+
+            <!-- ステータスバッジ -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-100 text-sky-700 text-xs sm:text-sm font-semibold mb-6">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-500"></span>
+                </span>
+                COMING SOON / 公開準備中
+            </div>
+
+            <!-- メインタイトル：Hello, World! -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 mb-3">
+                Hello, <span class="bg-gradient-to-r from-[#0A97D9] via-[#4C9F38] to-[#FCC30B] bg-clip-text text-transparent">World!</span>
+            </h1>
+
+            <!-- サブタイトル：SDGsフォーラム2026 公式サイト準備中 -->
+            <p class="text-lg sm:text-xl font-bold text-slate-700 mb-6">
+                SDGsフォーラム2026 公式サイト準備中
+            </p>
+
+            <!-- 説明文 -->
+            <p class="text-sm sm:text-base text-slate-500 leading-relaxed max-w-lg mx-auto mb-10">
+                持続可能な未来に向けた新たな対話とアクションの場「SDGsフォーラム2026」の公式ウェブサイトは現在構築中です。公開まで今しばらくお待ちください。
+            </p>
+        </div>
+    </main>
+
+
+    <!-- フッター -->
+    <footer class="w-full py-6 text-center text-xs text-slate-400">
+        <p>&copy; 2026 SDGs Forum 2026 Executive Committee. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
