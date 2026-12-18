@@ -129,6 +129,7 @@
         }
 
         .header-inner {
+            position: relative;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -169,6 +170,95 @@
             list-style: none;
         }
 
+        .menu-toggle {
+            display: none;
+            width: 46px;
+            height: 46px;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 0.85rem;
+            background: var(--color-white);
+            color: var(--color-text-main);
+            cursor: pointer;
+        }
+
+        .menu-toggle:hover,
+        .menu-toggle:focus-visible {
+            border-color: var(--color-turquoise);
+            outline: 3px solid var(--color-turquoise-soft);
+        }
+
+        .menu-bars {
+            display: grid;
+            gap: 5px;
+        }
+
+        .menu-bar {
+            display: block;
+            width: 24px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .menu-toggle[aria-expanded="true"] .menu-bar:first-child {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle[aria-expanded="true"] .menu-bar:last-child {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        @media (max-width: 767px) {
+            .header-inner {
+                flex-wrap: nowrap;
+            }
+
+            .brand-link {
+                font-size: 0.9rem;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .site-nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 0.5rem);
+                left: 1.25rem;
+                right: 1.25rem;
+                padding: 0.65rem;
+                border: 1px solid var(--color-border);
+                border-radius: 1rem;
+                background: var(--color-white);
+                box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.2);
+            }
+
+            .site-nav.is-open {
+                display: block;
+            }
+
+            .nav-list {
+                display: grid;
+                gap: 0.25rem;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 0.8rem 0.9rem;
+                white-space: normal;
+            }
+        }
+
         .nav-link {
             display: inline-block;
             padding: 0.45rem 0.85rem;
@@ -188,6 +278,11 @@
         .nav-link-live {
             background-color: #FEF2F2;
             color: var(--color-youtube);
+        }
+
+        .nav-link-meet {
+            background-color: var(--color-yellow-soft);
+            color: #6B4F00;
         }
 
         .nav-link-live:hover {
@@ -343,7 +438,7 @@
             max-width: 580px;
         }
 
-        /* YouTubeライブ配信カード */
+        /* 配信カード：Meetは黄色、YouTubeは赤 */
         .live-card {
             position: relative;
             background: rgba(255, 255, 255, 0.96);
@@ -352,6 +447,18 @@
             border: 1px solid rgba(226, 232, 240, 0.9);
             box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.12);
             overflow: hidden;
+        }
+
+        .live-card-streams {
+            padding: 1.35rem 1.5rem;
+        }
+
+        .live-card-streams .live-card-top-bar {
+            background: linear-gradient(90deg, var(--color-turquoise) 0%, var(--color-yellow) 52%, var(--color-youtube) 100%);
+        }
+
+        .live-card-streams > .live-card-title {
+            margin-bottom: 0.15rem;
         }
 
         @media (min-width: 640px) {
@@ -366,7 +473,61 @@
             left: 0;
             right: 0;
             height: 6px;
-            background: linear-gradient(90deg, var(--color-turquoise), var(--color-yellow), var(--color-coral));
+            background: var(--color-youtube);
+        }
+
+        .live-card-meet {
+            border: 2px solid var(--color-yellow);
+        }
+
+        .live-card-meet .live-card-top-bar {
+            background: var(--color-yellow);
+        }
+
+        .live-card-youtube {
+            border: 2px solid var(--color-youtube);
+        }
+
+        .live-card-youtube .live-card-top-bar {
+            background: var(--color-youtube);
+        }
+
+        .live-options {
+            display: grid;
+            gap: 0;
+        }
+
+        .stream-option {
+            padding: 0.7rem 0 0.25rem 0.8rem;
+            border-left: 5px solid var(--color-yellow);
+        }
+
+        .stream-option + .stream-option {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stream-option-youtube {
+            border-left-color: var(--color-youtube);
+        }
+
+        .stream-option .live-card-badges {
+            margin-bottom: 0.65rem;
+        }
+
+        .stream-option .live-card-title {
+            margin-bottom: 0.4rem;
+            font-size: 1.15rem;
+        }
+
+        .stream-option .live-card-desc {
+            margin-bottom: 0.75rem;
+            font-size: 0.88rem;
+        }
+
+        .stream-option .live-card-note {
+            margin-top: 0.45rem;
         }
 
         .live-card-badges {
@@ -417,6 +578,18 @@
             white-space: nowrap;
         }
 
+        .badge-restricted {
+            background: var(--color-yellow-soft);
+            color: #6B4F00;
+            border: 1px solid var(--color-yellow);
+        }
+
+        .badge-public {
+            background: #FEF2F2;
+            color: var(--color-youtube);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
         .live-card-title {
             font-size: 1.35rem;
             font-weight: 900;
@@ -453,6 +626,27 @@
             background-color: var(--color-youtube-hover);
             transform: translateY(-2px);
             box-shadow: 0 14px 30px -5px rgba(204, 0, 0, 0.38);
+        }
+
+        .btn-meet {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            width: 100%;
+            min-height: 48px;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            background: var(--color-yellow);
+            color: #0F172A;
+            font-size: 1rem;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        .btn-meet:disabled {
+            cursor: not-allowed;
+            opacity: 0.78;
         }
 
         .live-card-note {
@@ -867,7 +1061,7 @@
 
         @media (min-width: 768px) {
             .links-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
@@ -1093,9 +1287,17 @@
                 </span>
                 <span>麗澤SDGsフォーラム2026</span>
             </a>
-            <nav aria-label="メインナビゲーション">
+            <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="main-nav">
+                <span class="menu-bars" aria-hidden="true">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </span>
+            </button>
+            <nav class="site-nav" id="main-nav" aria-label="メインナビゲーション">
                 <ul class="nav-list">
-                    <li><a href="#live" class="nav-link nav-link-live">YouTube配信</a></li>
+                    <li><a href="#part1-stream" class="nav-link nav-link-meet">🔒 第1部 Google Meet</a></li>
+                    <li><a href="#part2-stream" class="nav-link nav-link-live">▶ 第2部 YouTube</a></li>
                     <li><a href="#program" class="nav-link">プログラム</a></li>
                     <li><a href="#poster" class="nav-link">ポスター</a></li>
                     <li><a href="#links" class="nav-link">関連リンク</a></li>
@@ -1136,38 +1338,42 @@
                     <h1 class="hero-title font-en">Beyond Borders!</h1>
                     <p class="hero-subtitle">〜つながる仲間が未来をひらく〜</p>
                     <p class="hero-lead">
-                        学部・学年・地域の垣根を越えて集う学生と社会人が、持続可能な未来に向けた実践とアイデアを共有する1日。会場での参加はもちろん、YouTubeライブ配信からもリアルタイムでご参加いただけます。
+                        学部・学年・地域の垣根を越えて集う学生と社会人が、持続可能な未来に向けた実践とアイデアを共有する1日。第1部は学内関係者向けGoogle Meet、第2部は誰でも視聴できるYouTubeで配信します。
                     </p>
                 </div>
 
-                <!-- 右カラム：YouTubeライブ配信カード -->
+                <!-- 右カラム：2部の配信先をまとめた1枚のカード -->
                 <div>
-                    <div class="live-card">
+                    <article class="live-card live-card-streams">
                         <div class="live-card-top-bar" aria-hidden="true"></div>
-                        <div class="live-card-badges">
-                            <span class="badge-live font-en">
-                                <span class="live-dot" aria-hidden="true"></span>
-                                LIVE STREAMING
-                            </span>
-                            <span class="badge-free">視聴無料・申込不要</span>
+                        <h2 class="live-card-title">配信リンク</h2>
+                        <div class="live-options">
+                            <section class="stream-option" id="part1-stream" aria-labelledby="part1-stream-title">
+                            <div class="live-card-badges">
+                                <span class="badge-free badge-restricted">🔒 学内関係者のみ</span>
+                                <span class="badge-symposium-gray">第1部</span>
+                            </div>
+                            <h3 class="live-card-title" id="part1-stream-title">Google Meet</h3>
+                            <p class="live-card-desc">第1部は学内関係者のみ視聴できます。麗澤大学のGoogleアカウントでアクセスしてください。</p>
+                            <button class="btn-meet" type="button" disabled aria-describedby="meet-link-note">Google Meetリンク準備中</button>
+                            <p class="live-card-note" id="meet-link-note">会議URLが確定後、このボタンに設定します。</p>
+                            </section>
+
+                            <section class="stream-option stream-option-youtube" id="part2-stream" aria-labelledby="part2-stream-title">
+                            <div class="live-card-badges">
+                                <span class="badge-live font-en"><span class="live-dot" aria-hidden="true"></span>YOUTUBE LIVE</span>
+                                <span class="badge-free badge-public">▶ 誰でも視聴可能</span>
+                            </div>
+                            <h3 class="live-card-title" id="part2-stream-title">第2部 YouTubeライブ</h3>
+                            <p class="live-card-desc">学生プレゼンテーション＆クロスセッションをライブ配信します。スマートフォンやPCからどなたでもご視聴いただけます。</p>
+                            <a href="https://youtube.com/live/GJNgPUBNz5Q?feature=share" target="_blank" rel="noopener noreferrer" class="btn-youtube">
+                                <svg class="icon-md" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                <span>第2部を視聴する</span>
+                                <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                            </a>
+                            </section>
                         </div>
-
-                        <h2 class="live-card-title">当日の様子をリアルタイム配信！</h2>
-                        <p class="live-card-desc">
-                            12月22日（火）13:10より、基調シンポジウムおよび学生プレゼンテーションの様子をライブ配信いたします。スマートフォンやPCからどなたでもご視聴いただけます。
-                        </p>
-
-                        <a href="https://youtube.com/live/GJNgPUBNz5Q?feature=share" target="_blank" rel="noopener noreferrer" class="btn-youtube">
-                            <svg class="icon-md" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                            </svg>
-                            <span>配信を視聴する</span>
-                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                            </svg>
-                        </a>
-
-                        <p class="live-card-note">※第1部は会場・配信ともに学内関係者限定</p>
+                    </article>
                     </div>
                 </div>
             </div>
@@ -1205,7 +1411,7 @@
                                 <p class="speaker-role">株式会社日立柏レイソル 代表取締役社長</p>
                                 <p class="speaker-name">山崎 和伸 氏</p>
                             </div>
-                            <p class="session-note">※第1部は会場・配信ともに学内関係者限定</p>
+                            <p class="session-note">🔒 第1部は学内関係者のみ。配信は麗澤大学のGoogleアカウントでアクセスしてください。</p>
                         </div>
                     </article>
 
@@ -1312,7 +1518,7 @@
             </div>
         </section>
         <!-- ====================================================================
-             5. 関連リンクセクション（3カラムグリッド）
+             5. 関連リンクセクション（2カラムグリッド）
              ==================================================================== -->
         <section id="links" class="section section-soft">
             <div class="container">
@@ -1322,26 +1528,7 @@
                 </div>
 
                 <div class="links-grid">
-                    <!-- 1. YouTubeライブ配信 -->
-                    <a href="https://youtube.com/live/GJNgPUBNz5Q?feature=share" target="_blank" rel="noopener noreferrer" class="link-card link-card-yt">
-                        <div>
-                            <div class="link-card-head">
-                                <span class="link-tag link-tag-yt font-en">YOUTUBE LIVE</span>
-                                <span class="link-arrow-circle" aria-hidden="true">
-                                    <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                                    </svg>
-                                </span>
-                            </div>
-                            <h3 class="link-card-title">YouTube ライブ配信</h3>
-                            <p class="link-card-desc">
-                                12月22日（火）13:10より開始する公式ライブ配信ページへ移動します。PC・スマホからご視聴いただけます。
-                            </p>
-                        </div>
-                        <div class="link-card-footer font-en">https://youtube.com/live/GJNgPUBNz5Q</div>
-                    </a>
-
-                    <!-- 2. 麗澤大学 SDGs特設サイト -->
+                    <!-- 麗澤大学 SDGs特設サイト -->
                     <a href="https://www.reitaku-u.ac.jp/about/sdgs/" target="_blank" rel="noopener noreferrer" class="link-card link-card-reitaku">
                         <div>
                             <div class="link-card-head">
@@ -1360,7 +1547,7 @@
                         <div class="link-card-footer font-en">https://www.reitaku-u.ac.jp/about/sdgs/</div>
                     </a>
 
-                    <!-- 3. 麗澤PAサービス 公式サイト -->
+                    <!-- 麗澤PAサービス 公式サイト -->
                     <a href="https://pa-service-reitaku.github.io/site2026/" target="_blank" rel="noopener noreferrer" class="link-card link-card-pa">
                         <div>
                             <div class="link-card-head">
@@ -1393,12 +1580,39 @@
             <p class="footer-organizer">主催：サステナビリティ推進機構 / SDGsフォーラム学生運営局</p>
             <div class="footer-bottom">
                 <p class="footer-copy font-en">&copy; 2026 Reitaku University SDGs Forum</p>
-                <p class="footer-credit">Site created by 阪本 飛夏（麗澤PAサービス）</p>
+                <p class="footer-credit">Site created by 阪本飛夏（麗澤PAサービス）</p>
             </div>
         </div>
     </footer>
+    <script>
+        const menuButton = document.querySelector('.menu-toggle');
+        const siteNav = document.querySelector('#main-nav');
 
+        function setMenuOpen(isOpen) {
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+            siteNav.classList.toggle('is-open', isOpen);
+        }
 
+        menuButton.addEventListener('click', () => {
+            setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+        });
+
+        siteNav.addEventListener('click', (event) => {
+            if (event.target.closest('a')) setMenuOpen(false);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('.header-inner')) setMenuOpen(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                setMenuOpen(false);
+                menuButton.focus();
+            }
+        });
+    </script>
 </body>
 </html>
 
